@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950">
+  <defs>
+    <style>
+      .bg { fill: #f7f7f4; }
+      .board { fill: #0f766e; stroke: #0b4f49; stroke-width: 3; }
+      .module { fill: #ffffff; stroke: #1f2933; stroke-width: 3; }
+      .part { fill: #ffffff; stroke: #1f2933; stroke-width: 2; }
+      .wire { fill: none; stroke: #1f2933; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .red { fill: none; stroke: #b42318; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .blue { fill: none; stroke: #1d4ed8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .green { fill: none; stroke: #15803d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .segOn { fill: #d92d20; stroke: #8a1f16; stroke-width: 1; }
+      .segOff { fill: #f0b7b1; stroke: #8a1f16; stroke-width: 1; opacity: .45; }
+      .txt { font-family: Arial, Helvetica, sans-serif; fill: #111827; font-size: 18px; }
+      .small { font-family: Arial, Helvetica, sans-serif; fill: #111827; font-size: 14px; }
+      .pin { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; font-size: 15px; }
+      .title { font-family: Arial, Helvetica, sans-serif; fill: #111827; font-size: 28px; font-weight: 700; }
+      .label { font-family: Arial, Helvetica, sans-serif; fill: #111827; font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1500" height="950"/>
+  <text class="title" x="55" y="48">TP3 - Conexion GPIO ESP32 a display de 4 digitos</text>
+  <text class="txt" x="55" y="78">Formato previsto: digito 1 y 2 parte entera, punto decimal en digito 2, digito 3 decimal, digito 4 simbolo de grados.</text>
+
+  <!-- ESP32 -->
+  <rect class="board" x="60" y="120" width="300" height="700" rx="14"/>
+  <text class="pin" x="165" y="158" style="font-size:24px;font-weight:700;">ESP32</text>
+  <text class="pin" x="128" y="188" style="font-size:18px;">DOIT DevKit V1</text>
+
+  <g>
+    <circle cx="360" cy="250" r="5" fill="#fff"/><text class="pin" x="220" y="255">GPIO33 -> A</text>
+    <circle cx="360" cy="280" r="5" fill="#fff"/><text class="pin" x="220" y="285">GPIO26 -> B</text>
+    <circle cx="360" cy="310" r="5" fill="#fff"/><text class="pin" x="220" y="315">GPIO23 -> C</text>
+    <circle cx="360" cy="340" r="5" fill="#fff"/><text class="pin" x="220" y="345">GPIO22 -> D</text>
+    <circle cx="360" cy="370" r="5" fill="#fff"/><text class="pin" x="220" y="375">GPIO21 -> E</text>
+    <circle cx="360" cy="400" r="5" fill="#fff"/><text class="pin" x="220" y="405">GPIO32 -> F</text>
+    <circle cx="360" cy="430" r="5" fill="#fff"/><text class="pin" x="220" y="435">GPIO25 -> G</text>
+    <circle cx="360" cy="460" r="5" fill="#fff"/><text class="pin" x="214" y="465">GPIO27 -> DP</text>
+
+    <circle cx="360" cy="570" r="5" fill="#fff"/><text class="pin" x="218" y="575">GPIO19 -> D1</text>
+    <circle cx="360" cy="610" r="5" fill="#fff"/><text class="pin" x="218" y="615">GPIO18 -> D2</text>
+    <circle cx="360" cy="650" r="5" fill="#fff"/><text class="pin" x="218" y="655">GPIO17 -> D3</text>
+    <circle cx="360" cy="690" r="5" fill="#fff"/><text class="pin" x="218" y="695">GPIO16 -> D4</text>
+
+    <circle cx="190" cy="760" r="5" fill="#fff"/><text class="pin" x="100" y="765">GPIO34 ADC</text>
+  </g>
+
+  <!-- Segment resistor block -->
+  <rect class="part" x="455" y="220" width="185" height="270" rx="8"/>
+  <text class="label" x="488" y="252">Resistencias</text>
+  <text class="small" x="490" y="280">A-G + DP</text>
+  <text class="small" x="490" y="305">8 resistencias</text>
+  <text class="small" x="490" y="330">limitadoras</text>
+  <text class="small" x="490" y="355">una por linea</text>
+
+  <g class="wire">
+    <path d="M360 250 H455"/><path d="M360 280 H455"/><path d="M360 310 H455"/><path d="M360 340 H455"/>
+    <path d="M360 370 H455"/><path d="M360 400 H455"/><path d="M360 430 H455"/><path d="M360 460 H455"/>
+  </g>
+  <g class="red">
+    <path d="M640 250 H735"/><path d="M640 280 H735"/><path d="M640 310 H735"/><path d="M640 340 H735"/>
+    <path d="M640 370 H735"/><path d="M640 400 H735"/><path d="M640 430 H735"/><path d="M640 460 H735"/>
+  </g>
+  <text class="small" x="660" y="205">Bus A-G+DP</text>
+
+  <!-- Display module -->
+  <rect class="module" x="735" y="150" width="690" height="405" rx="6"/>
+  <text class="label" x="940" y="130">Modulo 4 digitos 7 segmentos</text>
+  <text class="small" x="770" y="180">Entradas: A, B, C, D, E, F, G, DP</text>
+  <text class="small" x="770" y="205">Comunes: D1, D2, D3, D4</text>
+
+  <!-- Digit drawing helper repeated, showing 25.3 degree -->
+  <g transform="translate(785,245)">
+    <text class="label" x="35" y="-25">D1</text>
+    <polygon class="segOn" points="35,10 95,10 108,23 95,36 35,36 22,23"/>
+    <polygon class="segOn" points="110,40 124,54 124,110 110,124 96,110 96,54"/>
+    <polygon class="segOff" points="110,134 124,148 124,204 110,218 96,204 96,148"/>
+    <polygon class="segOn" points="35,222 95,222 108,235 95,248 35,248 22,235"/>
+    <polygon class="segOn" points="20,134 34,148 34,204 20,218 6,204 6,148"/>
+    <polygon class="segOff" points="20,40 34,54 34,110 20,124 6,110 6,54"/>
+    <polygon class="segOn" points="35,116 95,116 108,129 95,142 35,142 22,129"/>
+  </g>
+
+  <g transform="translate(945,245)">
+    <text class="label" x="35" y="-25">D2 + DP</text>
+    <polygon class="segOn" points="35,10 95,10 108,23 95,36 35,36 22,23"/>
+    <polygon class="segOff" points="110,40 124,54 124,110 110,124 96,110 96,54"/>
+    <polygon class="segOn" points="110,134 124,148 124,204 110,218 96,204 96,148"/>
+    <polygon class="segOn" points="35,222 95,222 108,235 95,248 35,248 22,235"/>
+    <polygon class="segOff" points="20,134 34,148 34,204 20,218 6,204 6,148"/>
+    <polygon class="segOn" points="20,40 34,54 34,110 20,124 6,110 6,54"/>
+    <polygon class="segOn" points="35,116 95,116 108,129 95,142 35,142 22,129"/>
+    <circle cx="134" cy="240" r="9" fill="#d92d20" stroke="#8a1f16"/>
+  </g>
+
+  <g transform="translate(1110,245)">
+    <text class="label" x="35" y="-25">D3</text>
+    <polygon class="segOn" points="35,10 95,10 108,23 95,36 35,36 22,23"/>
+    <polygon class="segOn" points="110,40 124,54 124,110 110,124 96,110 96,54"/>
+    <polygon class="segOn" points="110,134 124,148 124,204 110,218 96,204 96,148"/>
+    <polygon class="segOn" points="35,222 95,222 108,235 95,248 35,248 22,235"/>
+    <polygon class="segOff" points="20,134 34,148 34,204 20,218 6,204 6,148"/>
+    <polygon class="segOff" points="20,40 34,54 34,110 20,124 6,110 6,54"/>
+    <polygon class="segOn" points="35,116 95,116 108,129 95,142 35,142 22,129"/>
+  </g>
+
+  <g transform="translate(1270,245)">
+    <text class="label" x="12" y="-25">D4 grados</text>
+    <polygon class="segOn" points="35,10 95,10 108,23 95,36 35,36 22,23"/>
+    <polygon class="segOn" points="110,40 124,54 124,110 110,124 96,110 96,54"/>
+    <polygon class="segOff" points="110,134 124,148 124,204 110,218 96,204 96,148"/>
+    <polygon class="segOff" points="35,222 95,222 108,235 95,248 35,248 22,235"/>
+    <polygon class="segOff" points="20,134 34,148 34,204 20,218 6,204 6,148"/>
+    <polygon class="segOn" points="20,40 34,54 34,110 20,124 6,110 6,54"/>
+    <polygon class="segOn" points="35,116 95,116 108,129 95,142 35,142 22,129"/>
+  </g>
+
+  <text class="label" x="925" y="535">Ejemplo visual: 25.3 grados</text>
+
+  <!-- Digit enable transistor section -->
+  <g class="wire">
+    <path d="M360 570 H500"/><rect class="part" x="500" y="557" width="70" height="26" rx="4"/><text class="small" x="520" y="576">R9</text><path d="M570 570 H800"/>
+    <path d="M360 610 H500"/><rect class="part" x="500" y="597" width="70" height="26" rx="4"/><text class="small" x="516" y="616">R10</text><path d="M570 610 H960"/>
+    <path d="M360 650 H500"/><rect class="part" x="500" y="637" width="70" height="26" rx="4"/><text class="small" x="516" y="656">R11</text><path d="M570 650 H1125"/>
+    <path d="M360 690 H500"/><rect class="part" x="500" y="677" width="70" height="26" rx="4"/><text class="small" x="516" y="696">R12</text><path d="M570 690 H1285"/>
+  </g>
+
+  <g>
+    <circle class="part" cx="800" cy="760" r="28"/><text class="small" x="788" y="766">Q1</text>
+    <circle class="part" cx="960" cy="760" r="28"/><text class="small" x="948" y="766">Q2</text>
+    <circle class="part" cx="1125" cy="760" r="28"/><text class="small" x="1113" y="766">Q3</text>
+    <circle class="part" cx="1285" cy="760" r="28"/><text class="small" x="1273" y="766">Q4</text>
+    <path class="blue" d="M820 555 V732"/>
+    <path class="blue" d="M985 555 V732"/>
+    <path class="blue" d="M1145 555 V732"/>
+    <path class="blue" d="M1310 555 V732"/>
+    <path class="blue" d="M800 788 V860 H1360"/>
+    <path class="blue" d="M960 788 V860"/>
+    <path class="blue" d="M1125 788 V860"/>
+    <path class="blue" d="M1285 788 V860"/>
+    <text class="label" x="1368" y="866">GND</text>
+    <text class="small" x="740" y="815">Q1-Q4 habilitan un digito por vez</text>
+  </g>
+
+  <rect class="part" x="70" y="845" width="560" height="70" rx="8"/>
+  <text class="small" x="95" y="875">Nota: DP se cablea como un segmento mas y debe llevar su resistencia limitadora.</text>
+  <text class="small" x="95" y="898">El simbolo de grados del cuarto digito se forma encendiendo A, B, F y G.</text>
+</svg>
